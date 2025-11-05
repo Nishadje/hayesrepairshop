@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hayes Repair Shop</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript>
+            <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+        </noscript>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Hayes Repair Shop</div>
+        <div class="controls">
+            <button id="themeToggle" class="ghost" type="button">Theme</button>
+            <button id="copyBtn" class="ghost" type="button">Copy Details</button>
+            <button id="printBtn" class="ghost" type="button">Print Receipt</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="panel left">
+            <h1>Hayes Repair Shop</h1>
+
+            <div class="info-grid">
+                <label>Customer Name
+                    <input id="customerName" type="text" placeholder="Enter customer name">
+                </label>
+                <label>Customer ID (optional)
+                    <input id="customerCid" type="text" placeholder="CID (optional)">
+                </label>
+                <label class="tow">
+                    <input id="towCheckbox" type="checkbox"> Tow Service ($100)
+                </label>
+            </div>
+
+            <div class="print-meta" id="printMeta"></div>
+
+            <div class="damage-grid" id="damageButtons">
+                <button type="button" class="chip active" data-price="450">Minor<br><span>$450</span></button>
+                <button type="button" class="chip" data-price="650">Moderate<br><span>$650</span></button>
+                <button type="button" class="chip" data-price="950">Heavy<br><span>$950</span></button>
+                <button type="button" class="chip" data-price="1050">Severe<br><span>$1050</span></button>
+                <button type="button" class="chip wide" data-price="1200">Extreme<br><span>$1200</span></button>
+            </div>
+
+            <form class="inputs" id="costForm" onsubmit="return false;">
+                <label>Doors ($100):
+                    <input type="number" min="0" value="0" data-unit="100">
+                </label>
+                <label>Windows ($60):
+                    <input type="number" min="0" value="0" data-unit="60">
+                </label>
+                <label>Tyres ($50):
+                    <input type="number" min="0" value="0" data-unit="50">
+                </label>
+                <label>Motor Oil ($700):
+                    <input type="number" min="0" value="0" data-unit="700">
+                </label>
+                <label>Advanced Repair Kit ($700):
+                    <input type="number" min="0" value="0" data-unit="700">
+                </label>
+            </form>
+
+            <div class="total">Total: <strong id="total">$0</strong></div>
+
+            <button class="clear" id="clearBtn" type="button">Clear</button>
+
+            <footer class="credits">Created by Nishad Jr (<a href="https://discord.com/users/nishadjr99" target="_blank" class="discord-link">Discord: nishadjr99</a>) © 2025</footer>
+        </section>
+
+        <section class="panel right">
+            <h2>Hayes Charge Sheet</h2>
+
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Damage Level</th>
+                            <th>Cost</th>
+                            <th>Materials Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Minor</td><td>$450</td><td>2 Scraps + 1 Steel + 1 Aluminum</td></tr>
+                        <tr><td>Moderate</td><td>$650</td><td>2 Scraps + 2 Steel + 2 Aluminum</td></tr>
+                        <tr><td>Heavy</td><td>$950</td><td>4 Scraps + 2 Steel + 2 Aluminum</td></tr>
+                        <tr><td>Severe</td><td>$1050</td><td>6 Scraps + 2 Steel + 2 Aluminum</td></tr>
+                        <tr><td>Extreme</td><td>$1200</td><td>6 Scraps + 3 Steel + 3 Aluminum</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Other Items Cost</h3>
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Cost</th>
+                            <th>Materials Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Door</td><td>$100</td><td>1 Scrap</td></tr>
+                        <tr><td>Window</td><td>$60</td><td>1 Glass</td></tr>
+                        <tr><td>Tyre</td><td>$50</td><td>1 Rubber</td></tr>
+                        <tr><td>Motor Oil</td><td>$700</td><td>—</td></tr>
+                        <tr><td>Advanced Repair Kit</td><td>$700</td><td>2 Scraps + 2 Aluminum + 4 Rubber + 2 Glass</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Towing System</h3>
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>In City Tow</td><td>$100</td></tr>
+                        <tr><td>Out of City Tow</td><td>$100</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
+
+
